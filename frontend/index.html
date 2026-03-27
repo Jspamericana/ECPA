@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SIEA - Vista funcional</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Sistema Inteligente de Equivalencia Académica</p>
+      <h1>SIEA · App funcional para convalidación y doble titulación</h1>
+      <p class="hero-text">Esta versión se conecta al backend en Python y ya compara programas por asignaturas y compatibilidad conceptual.</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card sidebar">
+      <h2>1. Datos del caso</h2>
+      <label>Institución origen</label>
+      <input id="originInstitution" value="Corporación Universitaria Americana">
+      <label>Programa origen</label>
+      <input id="originProgram" value="Maestría en Administración (MBA)">
+      <label>Institución destino</label>
+      <input id="targetInstitution" value="Universidad destino">
+      <label>Programa destino</label>
+      <input id="targetProgram" value="Maestría en Administración de Negocios">
+
+      <h2>2. Configuración</h2>
+      <div class="two-col">
+        <div><label>Umbral asignatura</label><input id="thresholdCourse" type="number" value="80"></div>
+        <div><label>Umbral programa</label><input id="thresholdProgram" type="number" value="80"></div>
+      </div>
+
+      <h2>3. Cargas rápidas</h2>
+      <div class="button-stack">
+        <button id="loadMBA">Cargar MBA Americana</button>
+        <button id="loadContabilidad">Cargar Contabilidad Americana</button>
+        <button id="loadSamples">Cargar datos ejemplo</button>
+      </div>
+
+      <h2>4. Estado</h2>
+      <div id="status" class="status-box">Esperando acción del usuario.</div>
+      <button class="primary" id="analyzeBtn">Analizar</button>
+    </section>
+
+    <section class="content">
+      <div class="card"><h2>Programa origen</h2><textarea id="originText"></textarea></div>
+      <div class="card"><h2>Programa destino</h2><textarea id="targetText"></textarea></div>
+
+      <div class="metrics">
+        <div class="metric card"><span>Equivalencia asignaturas</span><strong id="coursePercent">0%</strong></div>
+        <div class="metric card"><span>Compatibilidad conceptual</span><strong id="conceptualPercent">0%</strong></div>
+        <div class="metric card"><span>Compatibilidad final</span><strong id="finalPercent">0%</strong></div>
+        <div class="metric card"><span>Dictamen</span><strong id="decision">Sin evaluar</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>Tabla de equivalencias</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Origen</th><th>Destino sugerido</th><th>%</th><th>Estado</th></tr></thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Explicación técnica</h2>
+        <pre id="explanation">Aquí aparecerá el detalle técnico de la asignatura seleccionada.</pre>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
